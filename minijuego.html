@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>mini juego</title>
+  <style>
+    body {
+      font-family: 'Georgia', serif;
+      text-align: center;
+      background-color: #ffb6c1; /* Fondo rosita */
+      color: #4b0082; /* Texto morado oscuro */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    .container {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+    }
+
+    h1 {
+      font-family: 'Brush Script MT', cursive;
+      font-size: 3.5em;
+      color: #4b0082;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 1.5em;
+      color: #4b0082;
+    }
+
+    #mensaje-audio {
+      font-size: 0.9em;
+      color: #8b0000;
+      margin-top: 10px;
+    }
+
+    .polaroid {
+      background: white;
+      padding: 10px 10px 25px 10px;
+      box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3);
+      border-radius: 5px;
+      width: 160px;
+      transform: rotate(-5deg);
+      transition: transform 0.3s;
+    }
+
+    .polaroid:hover {
+      transform: rotate(0deg) scale(1.05);
+    }
+
+    .polaroid img {
+      width: 100%;
+      border-radius: 3px;
+      display: block;
+    }
+
+    .polaroid.right {
+      transform: rotate(5deg);
+    }
+
+    .text-content {
+      max-width: 400px;
+    }
+
+    img#gif {
+      margin-top: 20px;
+      border-radius: 10px;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Polaroid izquierda -->
+    <div class="polaroid left">
+      <img src="cum.jpg" alt="Foto juntos">
+    </div>
+
+    <!-- Texto central -->
+    <div class="text-content">
+      <h1>Mi lugar favorito</h1>
+      <p>Hoy celebro tu vida, mi amor...  
+      gracias por existir y por hacerme tan feliz.  
+      Feliz cumpleaños, mi persona favorita 💞🎂</p>
+      <img id="gif" src="https://i.pinimg.com/originals/e4/9d/7b/e49d7b7e965f09e31b498314b02e3662.gif" alt="GIF de amor">
+      <p id="mensaje-audio">Si no escuchas música, haz clic en cualquier parte de la página.</p>
+      <audio id="musica" src="Lady Gaga & Bruno Mars - Die With A Smile.mp3" loop autoplay></audio>
+    </div>
+
+    <!-- Polaroid derecha -->
+    <div class="polaroid right">
+      <img src="pleaños.png" alt="Otra foto juntos">
+    </div>
+  </div>
+
+  <script>
+    // Script original que activa el audio con clic
+    document.addEventListener('click', function() {
+      var audio = document.getElementById('musica');
+      audio.play();
+      document.getElementById('mensaje-audio').style.display = 'none'; // Oculta el mensaje
+    });
+  </script>
+</body>
+</html>

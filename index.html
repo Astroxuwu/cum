@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROYECTO</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        #mensaje-audio {
+            font-size: 0.9em;
+            color: #8b0000;
+            margin-top: 10px;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <audio id="musica" src="Ma Meilleure Ennemie.mp3" loop autoplay></audio>
+    
+    <div class="container">
+        <h1>¡Captura los corazones! ❤️</h1>
+        <p>Debes capturar 10 corazones para el siguiente nivel.</p>
+        
+        <div class="progress-bar">
+            <div class="progress"></div>
+        </div>
+
+        <p class="counter">Corazones capturados: <span id="score">0</span>/10</p>
+        
+        <div id="game-area"></div>
+    </div>
+
+    <canvas id="particles"></canvas>
+
+    <script src="script2.js"></script>
+    <script>
+         // Script para permitir la reproducción de audio después de la interacción del usuario
+         document.addEventListener('click', function() {
+            var audio = document.getElementById('musica');
+            audio.play();
+            document.getElementById('mensaje-audio').style.display = 'none'; // Oculta el mensaje
+        });
+    </script>
+</body>
+</html>
